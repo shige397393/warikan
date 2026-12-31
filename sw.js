@@ -1,5 +1,11 @@
-const CACHE_NAME = "futari-warikan-v2";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
+const CACHE_NAME = "futari-warikan-v3";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon-192.png",
+  "./icon-512.png"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -23,11 +29,13 @@ self.addEventListener("fetch", (event) => {
     caches.match(event.request).then((cached) => {
       return (
         cached ||
-        fetch(event.request).then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          return res;
-        })
+        fetch(event.request)
+          .then((res) => {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            return res;
+          })
+          .catch(() => cached)
       );
     })
   );

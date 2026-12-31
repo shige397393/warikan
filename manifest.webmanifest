@@ -1,0 +1,9 @@
+{
+  "name": "ふたり割り勘",
+  "short_name": "割り勘",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f6f4",
+  "theme_color": "#2f3b3a"
+}

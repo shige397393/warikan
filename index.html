@@ -10,304 +10,313 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <title>ふたり割り勘</title>
   <style>
+    /* ==========================================================================
+       Design Tokens & Base Styles
+       ========================================================================== */
     :root {
       --bg-page: #f6f6f4;
       --bg-card: #ffffff;
       --bg-subtle: #efefe9;
+      --bg-auto: #f7f7f3;
       --border: #e5e5df;
       --border-strong: #d2d2ca;
+
       --text-main: #2b2e2c;
       --text-sub: #5f6360;
       --text-muted: #8b8f8c;
+
+      /* 私：温かみのあるコーラル */
       --me-color: #d96b52;
       --me-dark: #b45039;
       --me-bg: #fdf1ee;
       --me-border: #efc6bc;
+
+      /* 彼氏：落ち着いたスレートブルー */
       --bf-color: #4a7c9b;
       --bf-dark: #35607b;
       --bf-bg: #eef5f9;
       --bf-border: #bed5e3;
+
+      /* アクセント */
       --accent: #2f3b3a;
-      --warn-bg: #fcf4e3;
-      --warn-border: #ead7ad;
-      --warn-text: #856122;
+      --accent-hover: #3f4e4d;
+
+      /* 繰越・警告 */
+      --carry-color: #856122;
+      --carry-bg: #fcf4e3;
+      --carry-border: #ead7ad;
+
+      --danger: #c04436;
+      --danger-bg: #fdf0ee;
+      --danger-border: #ecc1bc;
+
       --radius-lg: 18px;
       --radius-md: 14px;
       --radius-sm: 10px;
+
+      --shadow-card: 0 2px 10px rgba(43, 46, 44, 0.045);
+      --shadow-modal: 0 18px 42px rgba(43, 46, 44, 0.22);
+      --ease: 0.15s ease;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
       margin: 0;
-      background: var(--bg-page);
+      padding: 0;
+      background-color: var(--bg-page);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .color-me { color: var(--me-dark); }
+    .color-bf { color: var(--bf-dark); }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 14px 88px;
+    }
+
+    /* ==========================================================================
+       Header
+       ========================================================================== */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 9px; }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 700;
       font-size: 15px;
     }
-    .app { max-width: 480px; margin: 0 auto; padding: 14px 14px 80px; }
-    .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
-    .brand-title { margin: 0; font-size: 18px; font-weight: 700; }
+
+    .brand-title { font-size: 18px; font-weight: 700; margin: 0; }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:active { background: var(--bg-subtle); transform: scale(0.95); }
+
+    /* ==========================================================================
+       Cards
+       ========================================================================== */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
       padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 12px;
     }
-    .notice {
-      display: none;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn-text);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    .notice.show { display: block; }
-    .row { display: flex; gap: 8px; }
-    .field { margin-bottom: 10px; }
-    .label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
-    .input, .select {
-      width: 100%;
-      min-height: 42px;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      font-size: 15px;
-      background: #fff;
-    }
-    .btn {
-      min-height: 42px;
-      padding: 0 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
+
+    .card-title { font-size: 15.5px; font-weight: 700; margin: 0; }
+    .card-sub { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+
+    .edit-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
       font-weight: 700;
+      background: var(--carry-bg);
+      color: var(--carry-color);
+      border: 1px solid var(--carry-border);
+    }
+
+    /* ==========================================================================
+       1. Summary Card
+       ========================================================================== */
+    .summary-card { padding: 18px 16px; }
+    .summary-card.is-bf-to-me {
+      border-color: var(--bf-border);
+      background: linear-gradient(180deg, #ffffff 0%, #f4f9fc 100%);
+    }
+    .summary-card.is-me-to-bf {
+      border-color: var(--me-border);
+      background: linear-gradient(180deg, #ffffff 0%, #fef5f3 100%);
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .summary-label { font-size: 12px; font-weight: 600; color: var(--text-sub); }
+
+    .copy-btn {
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .summary-amt { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .item {
+
+    .summary-hero {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 2px 0 12px;
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+    }
+
+    .summary-amount { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+
+    .summary-meta {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      padding: 10px 0;
+      justify-content: space-between;
+      gap: 6px 10px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
-      gap: 8px;
-    }
-    .item-meta { font-size: 12px; color: var(--text-sub); }
-    .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--bg-subtle); }
-    .status-line { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <div class="header">
-      <h1 class="brand-title">ふたり割り勘</h1>
-      <div class="row">
-        <button class="btn" id="exportBtn" type="button">JSON書出</button>
-        <button class="btn" id="importBtn" type="button">JSON読込</button>
-        <input id="importFile" type="file" accept="application/json" hidden />
-      </div>
-    </div>
-
-    <div id="storageNotice" class="notice"></div>
-
-    <div class="card">
-      <div class="label">現在の精算バランス</div>
-      <div id="balanceText" class="summary-amt">精算不要（¥0）</div>
-      <div id="saveStatus" class="status-line">保存状態を確認中...</div>
-    </div>
-
-    <form class="card" id="expenseForm">
-      <div class="field">
-        <label class="label" for="memoInput">内容</label>
-        <input class="input" id="memoInput" placeholder="例：夕食、日用品" required />
-      </div>
-      <div class="row field">
-        <div style="flex:1">
-          <label class="label" for="amountInput">金額（円）</label>
-          <input class="input" id="amountInput" type="number" min="1" step="1" placeholder="3000" required />
-        </div>
-        <div style="width:130px">
-          <label class="label" for="payerSelect">支払者</label>
-          <select class="select" id="payerSelect">
-            <option value="me">私</option>
-            <option value="bf">彼氏</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn btn-accent" style="width:100%" type="submit">記録して保存</button>
-    </form>
-
-    <div class="card">
-      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <div class="label" style="margin:0">履歴</div>
-        <button class="btn" id="settleBtn" type="button">まとめて精算</button>
-      </div>
-      <div id="historyList"></div>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = "futari_warikan_v1";
-    const DEFAULT_STATE = { items: [] };
-
-    function cloneDefault() {
-      return { items: [] };
+      font-size: 12px;
+      color: var(--text-sub);
     }
 
-    function detectStorage() {
-      try {
-        const testKey = "__warikan_test__";
-        window.localStorage.setItem(testKey, "1");
-        window.localStorage.removeItem(testKey);
-        return { ok: true, reason: "" };
-      } catch (err) {
-        return { ok: false, reason: String(err && err.message ? err.message : err) };
-      }
+    .summary-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+
+    /* ==========================================================================
+       2. Form Controls
+       ========================================================================== */
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 6px;
     }
 
-    const storageStatus = detectStorage();
-
-    function loadState() {
-      if (!storageStatus.ok) return cloneDefault();
-      try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (!raw) return cloneDefault();
-        const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.items)) return cloneDefault();
-        return { items: parsed.items };
-      } catch {
-        return cloneDefault();
-      }
+    .input, .select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      font-size: 15px;
+      outline: none;
     }
 
-    let state = loadState();
-
-    function saveState() {
-      const statusEl = document.getElementById("saveStatus");
-      const noticeEl = document.getElementById("storageNotice");
-      if (!storageStatus.ok) {
-        noticeEl.textContent = "この環境では localStorage に保存できません。HTTPS配信で開くか、JSON書出で退避してください。";
-        noticeEl.classList.add("show");
-        statusEl.textContent = "未保存（ストレージ制限中）";
-        return;
-      }
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        noticeEl.classList.remove("show");
-        statusEl.textContent = "端末に保存済み（件数: " + state.items.length + "）";
-      } catch (err) {
-        noticeEl.textContent = "保存に失敗しました: " + (err && err.message ? err.message : "容量不足または制限");
-        noticeEl.classList.add("show");
-        statusEl.textContent = "保存エラー";
-      }
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(47, 59, 58, 0.08);
     }
 
-    function render() {
-      const unsettled = state.items.filter(i => !i.settled);
-      let balance = 0;
-      for (const it of unsettled) {
-        const half = it.amount / 2;
-        balance += it.payer === "me" ? half : -half;
-      }
+    .amount-wrap { position: relative; display: flex; align-items: center; }
+    .amount-prefix { position: absolute; left: 12px; font-size: 18px; font-weight: 700; color: var(--text-sub); pointer-events: none; }
+    .input-lg { padding-left: 32px; font-size: 22px; font-weight: 700; min-height: 50px; }
 
-      const balEl = document.getElementById("balanceText");
-      if (Math.abs(balance) < 0.5) {
-        balEl.textContent = "精算不要（¥0）";
-      } else if (balance > 0) {
-        balEl.textContent = "彼氏 → 私：¥" + Math.round(balance).toLocaleString();
-      } else {
-        balEl.textContent = "私 → 彼氏：¥" + Math.round(-balance).toLocaleString();
-      }
+    .expr-result { font-size: 12.5px; font-weight: 700; color: var(--bf-dark); margin-top: 4px; min-height: 16px; }
 
-      const listEl = document.getElementById("historyList");
-      if (state.items.length === 0) {
-        listEl.innerHTML = '<div class="item-meta">まだ記録がありません。</div>';
-        return;
-      }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-      listEl.innerHTML = state.items.map(it => `
-        <div class="item">
-          <div>
-            <div><strong>${escapeHtml(it.memo)}</strong> <span class="badge">${it.settled ? "精算済" : "未精算"}</span></div>
-            <div class="item-meta">${it.payer === "me" ? "私" : "彼氏"}が ¥${it.amount.toLocaleString()} 支払</div>
-          </div>
-          <button class="btn" type="button" onclick="removeItem('${it.id}')">削除</button>
-        </div>
-      `).join("");
+    .seg-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 13px;
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+    .seg-btn {
+      min-height: 42px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
     }
 
-    window.removeItem = function(id) {
-      state.items = state.items.filter(i => i.id !== id);
-      saveState();
-      render();
-    };
+    .seg-btn.active { background: #ffffff; box-shadow: 0 2px 6px rgba(43, 46, 44, 0.08); }
+    .seg-btn.active.is-me { color: var(--me-dark); }
+    .seg-btn.active.is-bf { color: var(--bf-dark); }
 
-    document.getElementById("expenseForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const memo = document.getElementById("memoInput").value.trim();
-      const amount = Number(document.getElementById("amountInput").value);
-      const payer = document.getElementById("payerSelect").value;
-      if (!memo || !Number.isFinite(amount) || amount <= 0) return;
-      state.items.unshift({ id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6), memo, amount, payer, settled: false });
-      e.target.reset();
-      saveState();
-      render();
-    });
-
-    document.getElementById("settleBtn").addEventListener("click", () => {
-      state.items = state.items.map(i => ({ ...i, settled: true }));
-      saveState();
-      render();
-    });
-
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "futari-warikan-backup.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("importBtn").addEventListener("click", () => {
-      document.getElementById("importFile").click();
-    });
-
-    document.getElementById("importFile").addEventListener("change", async e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const data = JSON.parse(text);
-        if (data && Array.isArray(data.items)) {
-          state = { items: data.items };
-          saveState();
-          render();
-        }
-      } catch {
-        alert("JSONの読み込みに失敗しました。");
-      }
-      e.target.value = "";
-    });
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag-chip {
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    saveState();
-    render();
-  </script>
-</body>
-</html>
+    .tabs-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 10px; }
+    .tab-rule-btn {
+      min-height: 42px;
+      padding: 0 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .tab-rule-btn.active { background: var(--accent); border-color: var(--accent);

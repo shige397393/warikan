@@ -319,4 +319,894 @@
       color: var(--text-sub);
       cursor: pointer;
     }
-    .tab-rule-btn.active { background: var(--accent); border-color: var(--accent);
+    .tab-rule-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .sub-panel {
+      background: #fafaf8;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .panel-note { font-size: 12.5px; color: var(--text-sub); margin: 0; }
+
+    /* Ratio */
+    .ratio-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .ratio-card { border-radius: 11px; padding: 9px 8px; text-align: center; border: 1.5px solid var(--border); }
+    .ratio-card.is-me { background: var(--me-bg); border-color: var(--me-border); color: var(--me-dark); }
+    .ratio-card.is-bf { background: var(--bf-bg); border-color: var(--bf-border); color: var(--bf-dark); }
+    .ratio-card-name { font-size: 11.5px; font-weight: 700; }
+    .ratio-card-pct { font-size: 21px; font-weight: 700; line-height: 1.2; }
+    .ratio-card-amt { font-size: 12.5px; font-weight: 700; }
+
+    .ratio-btn-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin-bottom: 12px; }
+    .ratio-num-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 0;
+      text-align: center;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .ratio-num-btn.active { background: var(--me-color); border-color: var(--me-color); color: #ffffff; }
+
+    .ratio-slider-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
+    .step-circle-btn {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    input[type="range"].ratio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="range"].ratio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(43, 46, 44, 0.24);
+    }
+
+    /* Exact */
+    .exact-box { display: flex; flex-direction: column; gap: 4px; }
+    .exact-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    .mode-badge { padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; background: var(--bg-subtle); color: var(--text-muted); }
+    .mode-badge.is-input.me { background: var(--me-color); color: #fff; }
+    .mode-badge.is-input.bf { background: var(--bf-color); color: #fff; }
+    .exact-input-wrap { position: relative; display: flex; align-items: center; }
+    .exact-yen { position: absolute; left: 10px; font-size: 14px; font-weight: 700; color: var(--text-muted); pointer-events: none; }
+    .exact-input { width: 100%; min-height: 46px; padding: 9px 28px 9px 24px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: #fff; font-size: 16.5px; font-weight: 700; }
+    .exact-box.is-auto .exact-input { background: var(--bg-auto); border-style: dashed; color: var(--text-sub); }
+    .clear-field-btn { position: absolute; right: 6px; width: 22px; height: 22px; border-radius: 999px; border: none; background: var(--bg-subtle); display: none; place-items: center; cursor: pointer; }
+    .clear-field-btn.visible { display: grid; }
+    .exact-expr-hint { font-size: 10.5px; font-weight: 700; color: var(--text-sub); min-height: 14px; }
+
+    /* Preview & Error */
+    .error-banner { display: none; font-size: 12px; font-weight: 600; color: var(--danger); background: var(--danger-bg); border: 1px solid var(--danger-border); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; }
+    .error-banner.visible { display: block; }
+    .preview-box { padding: 11px 13px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-subtle); margin-bottom: 12px; }
+    .preview-box.is-bf-to-me { background: var(--bf-bg); border-color: var(--bf-border); color: var(--bf-dark); }
+    .preview-box.is-me-to-bf { background: var(--me-bg); border-color: var(--me-border); color: var(--me-dark); }
+    .preview-main { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; gap: 8px; }
+    .preview-sub { font-size: 12px; margin-top: 2px; }
+
+    /* Buttons */
+    .btn { min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid transparent; font-size: 14.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-sm { min-height: 34px; padding: 0 10px; font-size: 12px; border-radius: 9px; }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-subtle { background: var(--bg-subtle); color: var(--text-main); border-color: var(--border); }
+    .btn-danger-outline { background: #ffffff; color: var(--danger); border-color: var(--danger-border); }
+    .edit-btn-row { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+
+    /* 3. Settlement Section */
+    .tabs-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+    .tab-3-btn { min-height: 38px; border: none; border-radius: 9px; background: transparent; font-size: 12.5px; font-weight: 700; color: var(--text-sub); cursor: pointer; }
+    .tab-3-btn.active { background: #ffffff; color: var(--text-main); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    /* 4. History */
+    .filter-row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .filter-chip { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-page); font-size: 12px; font-weight: 700; color: var(--text-sub); cursor: pointer; }
+    .filter-chip.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .history-item { padding: 12px 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .history-title { font-weight: 700; font-size: 14.5px; }
+    .history-meta { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+    .history-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; margin-left: 6px; }
+    .pill-settled { background: var(--bg-subtle); color: var(--text-muted); }
+    .pill-carry { background: var(--carry-bg); color: var(--carry-color); border: 1px solid var(--carry-border); }
+
+    /* Modal & Toast */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 24, 22, 0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; background: #fff; border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-modal); }
+    .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px); background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 80; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">割</div>
+        <h1 class="brand-title">ふたり割り勘</h1>
+      </div>
+      <button class="icon-btn" id="openSettingsBtn" type="button" aria-label="設定">⚙</button>
+    </header>
+
+    <!-- 1. Summary -->
+    <section class="card summary-card" id="summaryCard">
+      <div class="summary-top">
+        <span class="summary-label">現在の精算バランス</span>
+        <button class="copy-btn" id="copySummaryBtn" type="button">LINE用にコピー</button>
+      </div>
+      <div class="summary-hero" id="summaryHero"></div>
+      <div class="summary-meta">
+        <div class="summary-stats" id="summaryStats"></div>
+        <span id="saveStatus">保存確認中...</span>
+      </div>
+    </section>
+
+    <!-- 2. Expense Form -->
+    <section class="card" id="formCard">
+      <div class="card-head">
+        <h2 class="card-title" id="formTitle">支出を記録</h2>
+        <span class="edit-badge" id="editBadge" style="display:none;">編集中</span>
+      </div>
+
+      <div class="error-banner" id="errorBanner"></div>
+
+      <div class="field">
+        <div class="label-row"><label for="amountInput">金額（計算式も可：例 1200+500*2）</label></div>
+        <div class="amount-wrap">
+          <span class="amount-prefix">¥</span>
+          <input class="input input-lg tabular" id="amountInput" type="text" inputmode="decimal" placeholder="0" />
+        </div>
+        <div class="expr-result tabular" id="exprResult"></div>
+      </div>
+
+      <div class="two-col field">
+        <div>
+          <div class="label-row"><label for="memoInput">内容</label></div>
+          <input class="input" id="memoInput" type="text" placeholder="夕食、日用品など" />
+        </div>
+        <div>
+          <div class="label-row"><label for="dateInput">日付</label></div>
+          <input class="input" id="dateInput" type="date" />
+        </div>
+      </div>
+
+      <div class="tags field" id="quickTags"></div>
+
+      <div class="field">
+        <div class="label-row"><span>支払った人</span></div>
+        <div class="seg-2">
+          <button class="seg-btn is-me" id="payerMeBtn" type="button"></button>
+          <button class="seg-btn is-bf" id="payerBfBtn" type="button"></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label-row"><span>割り勘ルール</span></div>
+        <div class="tabs-4">
+          <button class="tab-rule-btn" data-rule="equal" type="button">割り勘</button>
+          <button class="tab-rule-btn" data-rule="ratio" type="button">比率</button>
+          <button class="tab-rule-btn" data-rule="full" type="button">全額</button>
+          <button class="tab-rule-btn" data-rule="exact" type="button">個別</button>
+        </div>
+
+        <div class="sub-panel" id="ruleEqualPanel">
+          <p class="panel-note">合計を50:50で分けます（1円端数は支払者側で調整）。</p>
+        </div>
+
+        <div class="sub-panel" id="ruleRatioPanel" style="display:none;">
+          <div class="ratio-cards">
+            <div class="ratio-card is-me">
+              <div class="ratio-card-name" id="ratioMeName">私</div>
+              <div class="ratio-card-pct tabular" id="ratioMePct">50%</div>
+              <div class="ratio-card-amt tabular" id="ratioMeAmt">¥0</div>
+            </div>
+            <div class="ratio-card is-bf">
+              <div class="ratio-card-name" id="ratioBfName">彼氏</div>
+              <div class="ratio-card-pct tabular" id="ratioBfPct">50%</div>
+              <div class="ratio-card-amt tabular" id="ratioBfAmt">¥0</div>
+            </div>
+          </div>
+          <div class="ratio-btn-grid" id="ratioPresetGrid"></div>
+          <div class="ratio-slider-row">
+            <button class="step-circle-btn" id="ratioMinusBtn" type="button">-5%</button>
+            <input class="ratio-slider" id="ratioSlider" type="range" min="0" max="100" step="5" value="50" />
+            <button class="step-circle-btn" id="ratioPlusBtn" type="button">+5%</button>
+          </div>
+        </div>
+
+        <div class="sub-panel" id="ruleFullPanel" style="display:none;">
+          <div class="seg-2">
+            <button class="seg-btn is-me" id="bearerMeBtn" type="button"></button>
+            <button class="seg-btn is-bf" id="bearerBfBtn" type="button"></button>
+          </div>
+        </div>
+
+        <div class="sub-panel" id="ruleExactPanel" style="display:none;">
+          <div class="two-col">
+            <div class="exact-box" id="exactMeBox">
+              <div class="exact-head"><span id="exactMeLabel">私</span><span class="mode-badge" id="exactMeBadge">自動</span></div>
+              <div class="exact-input-wrap">
+                <span class="exact-yen">¥</span>
+                <input class="exact-input tabular" id="exactMeInput" type="text" inputmode="decimal" placeholder="自動" />
+                <button class="clear-field-btn" id="exactMeClear" type="button">×</button>
+              </div>
+              <div class="exact-expr-hint tabular" id="exactMeHint"></div>
+            </div>
+            <div class="exact-box" id="exactBfBox">
+              <div class="exact-head"><span id="exactBfLabel">彼氏</span><span class="mode-badge" id="exactBfBadge">自動</span></div>
+              <div class="exact-input-wrap">
+                <span class="exact-yen">¥</span>
+                <input class="exact-input tabular" id="exactBfInput" type="text" inputmode="decimal" placeholder="自動" />
+                <button class="clear-field-btn" id="exactBfClear" type="button">×</button>
+              </div>
+              <div class="exact-expr-hint tabular" id="exactBfHint"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-box" id="previewBox">
+        <div class="preview-main" id="previewMain"></div>
+        <div class="preview-sub" id="previewSub"></div>
+      </div>
+
+      <div id="submitNormalWrap">
+        <button class="btn btn-accent btn-block" id="addBtn" type="button">記録を追加</button>
+      </div>
+      <div class="edit-btn-row" id="submitEditWrap" style="display:none;">
+        <button class="btn btn-subtle" id="cancelEditBtn" type="button">キャンセル</button>
+        <button class="btn btn-accent" id="saveEditBtn" type="button">変更を保存</button>
+      </div>
+    </section>
+
+    <!-- 3. Settlement -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">まとめて精算</h2>
+        <span class="card-sub" id="settleHint"></span>
+      </div>
+      <div class="tabs-3">
+        <button class="tab-3-btn active" data-settle="full" type="button">全額精算</button>
+        <button class="tab-3-btn" data-settle="partial" type="button">一部精算</button>
+        <button class="tab-3-btn" data-settle="carry" type="button">繰越登録</button>
+      </div>
+      <div id="settlePartialWrap" style="display:none;" class="field">
+        <label class="label-row" for="partialInput">今回受け渡しする金額（円）</label>
+        <input class="input tabular" id="partialInput" type="number" min="1" step="1" placeholder="例 5000" />
+      </div>
+      <div id="settleCarryWrap" style="display:none;" class="field">
+        <div class="two-col">
+          <div>
+            <label class="label-row" for="carryDir">繰越の向き</label>
+            <select class="select" id="carryDir">
+              <option value="bf_to_me">彼氏 → 私</option>
+              <option value="me_to_bf">私 → 彼氏</option>
+            </select>
+          </div>
+          <div>
+            <label class="label-row" for="carryAmount">繰越金額（円）</label>
+            <input class="input tabular" id="carryAmount" type="number" min="1" step="1" placeholder="例 2000" />
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-subtle btn-block" id="settleExecBtn" type="button">精算を実行</button>
+    </section>
+
+    <!-- 4. History -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">履歴</h2>
+        <span class="card-sub" id="historyCount">0件</span>
+      </div>
+      <div class="filter-row">
+        <button class="filter-chip active" data-filter="unsettled" type="button">未精算のみ</button>
+        <button class="filter-chip" data-filter="all" type="button">すべて</button>
+      </div>
+      <div id="historyList"></div>
+    </section>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="card-head">
+        <h2 class="card-title">設定・バックアップ</h2>
+        <button class="btn btn-sm btn-subtle" id="closeSettingsBtn" type="button">閉じる</button>
+      </div>
+      <div class="two-col field">
+        <div>
+          <label class="label-row" for="meNameInput">自分の呼び名</label>
+          <input class="input" id="meNameInput" type="text" />
+        </div>
+        <div>
+          <label class="label-row" for="bfNameInput">相手の呼び名</label>
+          <input class="input" id="bfNameInput" type="text" />
+        </div>
+      </div>
+      <div class="field">
+        <label class="label-row" for="defaultRatioInput">比率の初期値（自分 %）</label>
+        <input class="input tabular" id="defaultRatioInput" type="number" min="0" max="100" step="5" />
+      </div>
+      <div class="two-col field">
+        <button class="btn btn-subtle" id="exportJsonBtn" type="button">JSON書出</button>
+        <button class="btn btn-subtle" id="importJsonBtn" type="button">JSON読込</button>
+        <input id="importJsonFile" type="file" accept="application/json" hidden />
+      </div>
+      <div class="field">
+        <button class="btn btn-danger-outline btn-block" id="resetAllBtn" type="button">全データを初期化</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "futari_warikan_full_v1";
+    const QUICK_TAGS = ["夕食", "ランチ", "スーパー", "日用品", "交通費", "カフェ"];
+    const RATIO_PRESETS = [0, 20, 30, 40, 50, 60, 70, 80];
+
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    const DEFAULT_STATE = {
+      settings: { meName: "私", bfName: "彼氏", defaultRatio: 50 },
+      items: [],
+      carry: 0 // 正: bf->me, 負: me->bf
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          settings: {
+            meName: parsed?.settings?.meName || "私",
+            bfName: parsed?.settings?.bfName || "彼氏",
+            defaultRatio: Number.isFinite(parsed?.settings?.defaultRatio) ? parsed.settings.defaultRatio : 50
+          },
+          items: Array.isArray(parsed?.items) ? parsed.items : [],
+          carry: Number.isFinite(parsed?.carry) ? parsed.carry : 0
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    let draft = {
+      editingId: null,
+      amountText: "",
+      memo: "",
+      date: todayStr(),
+      payer: "me",
+      rule: "equal",
+      ratioMe: state.settings.defaultRatio,
+      bearer: "me",
+      exactMeText: "",
+      exactBfText: "",
+      exactManual: null // 'me' | 'bf' | null
+    };
+    let settleTab = "full";
+    let historyFilter = "unsettled";
+
+    function saveState() {
+      const el = document.getElementById("saveStatus");
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        el.textContent = "保存済 (" + state.items.length + "件)";
+      } catch {
+        el.textContent = "保存エラー";
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function evalExpr(expr) {
+      const cleaned = String(expr || "").replace(/[，,\s円¥]/g, "").replace(/×/g, "*").replace(/÷/g, "/");
+      if (!cleaned) return { ok: false, value: 0, isExpr: false };
+      if (!/^[0-9+\-*/().]+$/.test(cleaned)) return { ok: false, value: 0, isExpr: false };
+      const isExpr = /[+\-*/]/.test(cleaned.slice(1));
+      try {
+        const val = Function('"use strict"; return (' + cleaned + ')')();
+        if (typeof val !== "number" || !Number.isFinite(val) || val < 0) return { ok: false, value: 0, isExpr };
+        return { ok: true, value: Math.round(val), isExpr };
+      } catch {
+        return { ok: false, value: 0, isExpr };
+      }
+    }
+
+    function computeShares(amount, payer, rule, ratioMe, bearer, exactMeText, exactBfText, exactManual) {
+      const total = Math.round(amount);
+      if (rule === "equal") {
+        const me = Math.round(total / 2);
+        return { me, bf: total - me };
+      }
+      if (rule === "ratio") {
+        const me = Math.round(total * (ratioMe / 100));
+        return { me, bf: total - me };
+      }
+      if (rule === "full") {
+        return bearer === "me" ? { me: total, bf: 0 } : { me: 0, bf: total };
+      }
+      // exact
+      const evMe = evalExpr(exactMeText);
+      const evBf = evalExpr(exactBfText);
+      if (exactManual === "me" && evMe.ok) {
+        return { me: evMe.value, bf: Math.max(0, total - evMe.value) };
+      }
+      if (exactManual === "bf" && evBf.ok) {
+        const bf = evBf.value;
+        return { me: Math.max(0, total - bf), bf };
+      }
+      if (evMe.ok && evBf.ok) return { me: evMe.value, bf: evBf.value };
+      const me = Math.round(total / 2);
+      return { me, bf: total - me };
+    }
+
+    function calcBalance() {
+      let bal = state.carry || 0; // 正: bf->me, 負: me->bf
+      let totalPaid = 0;
+      let unsettledCount = 0;
+      for (const it of state.items) {
+        totalPaid += it.amount;
+        if (!it.settled) {
+          unsettledCount++;
+          // 支払者が立て替えた分：meが払えば bfShare が me に返る
+          bal += it.payer === "me" ? it.bfShare : -it.meShare;
+        }
+      }
+      return { balance: Math.round(bal), totalPaid, unsettledCount };
+    }
+
+    function renderAll() {
+      const { meName, bfName } = state.settings;
+      const { balance, totalPaid, unsettledCount } = calcBalance();
+
+      // Summary
+      const card = document.getElementById("summaryCard");
+      card.classList.remove("is-bf-to-me", "is-me-to-bf");
+      const hero = document.getElementById("summaryHero");
+      if (balance > 0) {
+        card.classList.add("is-bf-to-me");
+        hero.innerHTML = `<span class="color-bf">${escapeHtml(bfName)} → ${escapeHtml(meName)}</span> <span class="summary-amount tabular">¥${balance.toLocaleString()}</span>`;
+      } else if (balance < 0) {
+        card.classList.add("is-me-to-bf");
+        hero.innerHTML = `<span class="color-me">${escapeHtml(meName)} → ${escapeHtml(bfName)}</span> <span class="summary-amount tabular">¥${(-balance).toLocaleString()}</span>`;
+      } else {
+        hero.innerHTML = `<span>精算不要</span> <span class="summary-amount tabular">¥0</span>`;
+      }
+      document.getElementById("summaryStats").innerHTML = `
+        <span>未精算: ${unsettledCount}件</span>
+        <span>累計支払: ¥${totalPaid.toLocaleString()}</span>
+        ${state.carry ? `<span>繰越: ¥${Math.abs(state.carry).toLocaleString()}</span>` : ""}
+      `;
+
+      // Form labels & edit badge
+      document.getElementById("payerMeBtn").textContent = meName + "が払った";
+      document.getElementById("payerBfBtn").textContent = bfName + "が払った";
+      document.getElementById("bearerMeBtn").textContent = meName + "が負担";
+      document.getElementById("bearerBfBtn").textContent = bfName + "が負担";
+      document.getElementById("ratioMeName").textContent = meName;
+      document.getElementById("ratioBfName").textContent = bfName;
+      document.getElementById("exactMeLabel").textContent = meName;
+      document.getElementById("exactBfLabel").textContent = bfName;
+
+      document.getElementById("payerMeBtn").classList.toggle("active", draft.payer === "me");
+      document.getElementById("payerBfBtn").classList.toggle("active", draft.payer === "bf");
+      document.getElementById("bearerMeBtn").classList.toggle("active", draft.bearer === "me");
+      document.getElementById("bearerBfBtn").classList.toggle("active", draft.bearer === "bf");
+
+      const isEditing = Boolean(draft.editingId);
+      document.getElementById("formTitle").textContent = isEditing ? "支出を編集" : "支出を記録";
+      document.getElementById("editBadge").style.display = isEditing ? "inline-flex" : "none";
+      document.getElementById("submitNormalWrap").style.display = isEditing ? "none" : "block";
+      document.getElementById("submitEditWrap").style.display = isEditing ? "grid" : "none";
+
+      // Amount & Expr
+      const ev = evalExpr(draft.amountText);
+      document.getElementById("exprResult").textContent = (ev.ok && ev.isExpr) ? "= ¥" + ev.value.toLocaleString() : "";
+
+      // Rule tabs
+      document.querySelectorAll(".tab-rule-btn").forEach(b => b.classList.toggle("active", b.dataset.rule === draft.rule));
+      document.getElementById("ruleEqualPanel").style.display = draft.rule === "equal" ? "block" : "none";
+      document.getElementById("ruleRatioPanel").style.display = draft.rule === "ratio" ? "block" : "none";
+      document.getElementById("ruleFullPanel").style.display = draft.rule === "full" ? "block" : "none";
+      document.getElementById("ruleExactPanel").style.display = draft.rule === "exact" ? "block" : "none";
+
+      const amt = ev.ok ? ev.value : 0;
+      const shares = computeShares(amt, draft.payer, draft.rule, draft.ratioMe, draft.bearer, draft.exactMeText, draft.exactBfText, draft.exactManual);
+
+      // Ratio UI
+      const rMe = draft.ratioMe;
+      const rBf = 100 - rMe;
+      document.getElementById("ratioMePct").textContent = rMe + "%";
+      document.getElementById("ratioBfPct").textContent = rBf + "%";
+      document.getElementById("ratioMeAmt").textContent = "¥" + shares.me.toLocaleString();
+      document.getElementById("ratioBfAmt").textContent = "¥" + shares.bf.toLocaleString();
+      const slider = document.getElementById("ratioSlider");
+      slider.value = rMe;
+      slider.style.background = `linear-gradient(to right, var(--me-color) 0%, var(--me-color) ${rMe}%, var(--bf-color) ${rMe}%, var(--bf-color) 100%)`;
+      document.querySelectorAll(".ratio-num-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.r) === rMe));
+
+      // Exact UI
+      const meBox = document.getElementById("exactMeBox");
+      const bfBox = document.getElementById("exactBfBox");
+      const meBadge = document.getElementById("exactMeBadge");
+      const bfBadge = document.getElementById("exactBfBadge");
+      const meInput = document.getElementById("exactMeInput");
+      const bfInput = document.getElementById("exactBfInput");
+      if (draft.rule === "exact") {
+        if (draft.exactManual === "me") {
+          meBox.className = "exact-box is-manual-me";
+          bfBox.className = "exact-box is-auto";
+          meBadge.className = "mode-badge is-input me"; meBadge.textContent = "入力";
+          bfBadge.className = "mode-badge is-auto"; bfBadge.textContent = "自動";
+          bfInput.value = shares.bf ? String(shares.bf) : "";
+        } else if (draft.exactManual === "bf") {
+          bfBox.className = "exact-box is-manual-bf";
+          meBox.className = "exact-box is-auto";
+          bfBadge.className = "mode-badge is-input bf"; bfBadge.textContent = "入力";
+          meBadge.className = "mode-badge is-auto"; meBadge.textContent = "自動";
+          meInput.value = shares.me ? String(shares.me) : "";
+        } else {
+          meBox.className = "exact-box"; bfBox.className = "exact-box";
+          meBadge.className = "mode-badge"; meBadge.textContent = "自動";
+          bfBadge.className = "mode-badge"; bfBadge.textContent = "自動";
+        }
+      }
+      document.getElementById("exactMeClear").classList.toggle("visible", Boolean(draft.exactMeText));
+      document.getElementById("exactBfClear").classList.toggle("visible", Boolean(draft.exactBfText));
+
+      // Preview
+      const pBox = document.getElementById("previewBox");
+      pBox.classList.remove("is-bf-to-me", "is-me-to-bf");
+      const diff = draft.payer === "me" ? shares.bf : -shares.me;
+      if (diff > 0) pBox.classList.add("is-bf-to-me");
+      if (diff < 0) pBox.classList.add("is-me-to-bf");
+      document.getElementById("previewMain").innerHTML = `
+        <span>${escapeHtml(meName)} ¥${shares.me.toLocaleString()} / ${escapeHtml(bfName)} ¥${shares.bf.toLocaleString()}</span>
+        <span>${diff > 0 ? `${escapeHtml(bfName)}→${escapeHtml(meName)} +¥${diff.toLocaleString()}` : diff < 0 ? `${escapeHtml(meName)}→${escapeHtml(bfName)} +¥${(-diff).toLocaleString()}` : "差額なし"}</span>
+      `;
+      document.getElementById("previewSub").textContent = `合計 ¥${amt.toLocaleString()}（支払: ${draft.payer === "me" ? meName : bfName}）`;
+
+      // Settlement hint
+      document.getElementById("settleHint").textContent = balance === 0 ? "残高0" : (balance > 0 ? `${bfName}→${meName} ¥${balance.toLocaleString()}` : `${meName}→${bfName} ¥${(-balance).toLocaleString()}`);
+
+      // History
+      const filtered = state.items.filter(it => historyFilter === "all" ? true : !it.settled);
+      document.getElementById("historyCount").textContent = filtered.length + "件";
+      const list = document.getElementById("historyList");
+      if (!filtered.length) {
+        list.innerHTML = '<div class="history-meta">表示する履歴はありません。</div>';
+        return;
+      }
+      list.innerHTML = filtered.map(it => `
+        <div class="history-item">
+          <div>
+            <div class="history-title">
+              ${escapeHtml(it.memo || "支出")}
+              ${it.settled ? '<span class="pill pill-settled">精算済</span>' : ''}
+            </div>
+            <div class="history-meta tabular">
+              ${escapeHtml(it.date)} · ${it.payer === "me" ? escapeHtml(meName) : escapeHtml(bfName)}が ¥${it.amount.toLocaleString()} 支払
+              (${escapeHtml(meName)} ¥${it.meShare.toLocaleString()} / ${escapeHtml(bfName)} ¥${it.bfShare.toLocaleString()})
+            </div>
+          </div>
+          <div class="history-actions">
+            <button class="btn btn-sm btn-subtle" type="button" onclick="editItem('${it.id}')">編集</button>
+            <button class="btn btn-sm btn-danger-outline" type="button" onclick="deleteItem('${it.id}')">削除</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function commitDraft(isUpdate) {
+      const err = document.getElementById("errorBanner");
+      const ev = evalExpr(draft.amountText);
+      if (!ev.ok || ev.value <= 0) {
+        err.textContent = "金額を正しく入力してください。";
+        err.classList.add("visible");
+        return;
+      }
+      err.classList.remove("visible");
+
+      const shares = computeShares(ev.value, draft.payer, draft.rule, draft.ratioMe, draft.bearer, draft.exactMeText, draft.exactBfText, draft.exactManual);
+      const record = {
+        id: isUpdate && draft.editingId ? draft.editingId : String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+        amount: ev.value,
+        memo: document.getElementById("memoInput").value.trim(),
+        date: document.getElementById("dateInput").value || todayStr(),
+        payer: draft.payer,
+        rule: draft.rule,
+        ratioMe: draft.ratioMe,
+        bearer: draft.bearer,
+        meShare: shares.me,
+        bfShare: shares.bf,
+        settled: false
+      };
+
+      if (isUpdate && draft.editingId) {
+        state.items = state.items.map(i => i.id === draft.editingId ? { ...record, settled: i.settled } : i);
+      } else {
+        state.items.unshift(record);
+      }
+      resetDraft();
+      saveState();
+      renderAll();
+      showToast(isUpdate ? "変更を保存しました" : "記録を追加しました");
+    }
+
+    function resetDraft() {
+      draft = {
+        editingId: null,
+        amountText: "",
+        memo: "",
+        date: todayStr(),
+        payer: "me",
+        rule: "equal",
+        ratioMe: state.settings.defaultRatio,
+        bearer: "me",
+        exactMeText: "",
+        exactBfText: "",
+        exactManual: null
+      };
+      document.getElementById("amountInput").value = "";
+      document.getElementById("memoInput").value = "";
+      document.getElementById("dateInput").value = draft.date;
+      document.getElementById("exactMeInput").value = "";
+      document.getElementById("exactBfInput").value = "";
+      document.getElementById("errorBanner").classList.remove("visible");
+    }
+
+    window.editItem = function(id) {
+      const it = state.items.find(i => i.id === id);
+      if (!it) return;
+      draft = {
+        editingId: it.id,
+        amountText: String(it.amount),
+        memo: it.memo || "",
+        date: it.date || todayStr(),
+        payer: it.payer || "me",
+        rule: it.rule || "equal",
+        ratioMe: Number.isFinite(it.ratioMe) ? it.ratioMe : state.settings.defaultRatio,
+        bearer: it.bearer || "me",
+        exactMeText: String(it.meShare ?? ""),
+        exactBfText: String(it.bfShare ?? ""),
+        exactManual: "me"
+      };
+      document.getElementById("amountInput").value = draft.amountText;
+      document.getElementById("memoInput").value = draft.memo;
+      document.getElementById("dateInput").value = draft.date;
+      document.getElementById("exactMeInput").value = draft.exactMeText;
+      document.getElementById("exactBfInput").value = draft.exactBfText;
+      renderAll();
+      document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.deleteItem = function(id) {
+      if (!confirm("この履歴を削除しますか？")) return;
+      state.items = state.items.filter(i => i.id !== id);
+      if (draft.editingId === id) resetDraft();
+      saveState();
+      renderAll();
+    };
+
+    // Init tags & presets
+    const tagsEl = document.getElementById("quickTags");
+    QUICK_TAGS.forEach(t => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tag-chip";
+      btn.textContent = t;
+      btn.addEventListener("click", () => {
+        document.getElementById("memoInput").value = t;
+        draft.memo = t;
+      });
+      tagsEl.appendChild(btn);
+    });
+
+    const presetGrid = document.getElementById("ratioPresetGrid");
+    RATIO_PRESETS.forEach(r => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ratio-num-btn";
+      btn.dataset.r = r;
+      btn.textContent = r;
+      btn.addEventListener("click", () => { draft.ratioMe = r; renderAll(); });
+      presetGrid.appendChild(btn);
+    });
+
+    // Event bindings
+    document.getElementById("amountInput").addEventListener("input", e => { draft.amountText = e.target.value; renderAll(); });
+    document.getElementById("memoInput").addEventListener("input", e => { draft.memo = e.target.value; });
+    document.getElementById("dateInput").value = draft.date;
+    document.getElementById("dateInput").addEventListener("change", e => { draft.date = e.target.value; });
+
+    document.getElementById("payerMeBtn").addEventListener("click", () => { draft.payer = "me"; renderAll(); });
+    document.getElementById("payerBfBtn").addEventListener("click", () => { draft.payer = "bf"; renderAll(); });
+    document.getElementById("bearerMeBtn").addEventListener("click", () => { draft.bearer = "me"; renderAll(); });
+    document.getElementById("bearerBfBtn").addEventListener("click", () => { draft.bearer = "bf"; renderAll(); });
+
+    document.querySelectorAll(".tab-rule-btn").forEach(btn => {
+      btn.addEventListener("click", () => { draft.rule = btn.dataset.rule; renderAll(); });
+    });
+
+    document.getElementById("ratioSlider").addEventListener("input", e => { draft.ratioMe = Number(e.target.value); renderAll(); });
+    document.getElementById("ratioMinusBtn").addEventListener("click", () => { draft.ratioMe = Math.max(0, draft.ratioMe - 5); renderAll(); });
+    document.getElementById("ratioPlusBtn").addEventListener("click", () => { draft.ratioMe = Math.min(100, draft.ratioMe + 5); renderAll(); });
+
+    document.getElementById("exactMeInput").addEventListener("input", e => { draft.exactMeText = e.target.value; draft.exactManual = "me"; renderAll(); });
+    document.getElementById("exactBfInput").addEventListener("input", e => { draft.exactBfText = e.target.value; draft.exactManual = "bf"; renderAll(); });
+    document.getElementById("exactMeClear").addEventListener("click", () => { draft.exactMeText = ""; document.getElementById("exactMeInput").value = ""; draft.exactManual = null; renderAll(); });
+    document.getElementById("exactBfClear").addEventListener("click", () => { draft.exactBfText = ""; document.getElementById("exactBfInput").value = ""; draft.exactManual = null; renderAll(); });
+
+    document.getElementById("addBtn").addEventListener("click", () => commitDraft(false));
+    document.getElementById("saveEditBtn").addEventListener("click", () => commitDraft(true));
+    document.getElementById("cancelEditBtn").addEventListener("click", () => { resetDraft(); renderAll(); });
+
+    document.querySelectorAll(".tab-3-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        settleTab = btn.dataset.settle;
+        document.querySelectorAll(".tab-3-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("settlePartialWrap").style.display = settleTab === "partial" ? "block" : "none";
+        document.getElementById("settleCarryWrap").style.display = settleTab === "carry" ? "block" : "none";
+      });
+    });
+
+    document.getElementById("settleExecBtn").addEventListener("click", () => {
+      const { balance } = calcBalance();
+      const { meName, bfName } = state.settings;
+      if (settleTab === "full") {
+        state.items = state.items.map(i => ({ ...i, settled: true }));
+        state.carry = 0;
+        showToast("全額精算しました");
+      } else if (settleTab === "partial") {
+        const pay = Math.round(Number(document.getElementById("partialInput").value || 0));
+        if (pay <= 0) return showToast("金額を入力してください");
+        const nextBal = balance > 0 ? Math.max(0, balance - pay) : Math.min(0, balance + pay);
+        state.items = state.items.map(i => ({ ...i, settled: true }));
+        state.carry = balance > 0 ? nextBal : -Math.abs(nextBal);
+        document.getElementById("partialInput").value = "";
+        showToast("一部精算して残額を繰り越しました");
+      } else {
+        const amt = Math.round(Number(document.getElementById("carryAmount").value || 0));
+        const dir = document.getElementById("carryDir").value;
+        if (amt <= 0) return showToast("繰越金額を入力してください");
+        state.carry = dir === "bf_to_me" ? amt : -amt;
+        document.getElementById("carryAmount").value = "";
+        showToast(`${dir === "bf_to_me" ? bfName : meName}→${dir === "bf_to_me" ? meName : bfName} ¥${amt.toLocaleString()} を繰越登録`);
+      }
+      saveState();
+      renderAll();
+    });
+
+    document.querySelectorAll(".filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        historyFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-chip").forEach(b => b.classList.toggle("active", b === btn));
+        renderAll();
+      });
+    });
+
+    document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+      const { balance } = calcBalance();
+      const { meName, bfName } = state.settings;
+      const text = balance > 0
+        ? `【ふたり割り勘】${bfName} → ${meName}：¥${balance.toLocaleString()}`
+        : balance < 0
+          ? `【ふたり割り勘】${meName} → ${bfName}：¥${(-balance).toLocaleString()}`
+          : "【ふたり割り勘】精算不要（¥0）";
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("LINE用にコピーしました");
+      } catch {
+        showToast("コピーできませんでした");
+      }
+    });
+
+    // Settings Modal
+    const modal = document.getElementById("settingsModal");
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      document.getElementById("meNameInput").value = state.settings.meName;
+      document.getElementById("bfNameInput").value = state.settings.bfName;
+      document.getElementById("defaultRatioInput").value = state.settings.defaultRatio;
+      modal.classList.add("open");
+    });
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+      state.settings.meName = document.getElementById("meNameInput").value.trim() || "私";
+      state.settings.bfName = document.getElementById("bfNameInput").value.trim() || "彼氏";
+      const r = Number(document.getElementById("defaultRatioInput").value);
+      state.settings.defaultRatio = Number.isFinite(r) ? Math.min(100, Math.max(0, r)) : 50;
+      if (!draft.editingId) draft.ratioMe = state.settings.defaultRatio;
+      saveState();
+      renderAll();
+      modal.classList.remove("open");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `futari-warikan-${todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    document.getElementById("importJsonBtn").addEventListener("click", () => document.getElementById("importJsonFile").click());
+    document.getElementById("importJsonFile").addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed && Array.isArray(parsed.items)) {
+          state = {
+            settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+            items: parsed.items,
+            carry: Number.isFinite(parsed.carry) ? parsed.carry : 0
+          };
+          saveState();
+          renderAll();
+          showToast("JSONを復元しました");
+        }
+      } catch {
+        alert("JSONの読み込みに失敗しました。");
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      if (!confirm("すべての履歴・繰越・設定を初期化しますか？")) return;
+      state = structuredClone(DEFAULT_STATE);
+      resetDraft();
+      saveState();
+      renderAll();
+      modal.classList.remove("open");
+      showToast("初期化しました");
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    saveState();
+    renderAll();
+  </script>
+</body>
+</html>
